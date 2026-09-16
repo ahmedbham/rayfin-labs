@@ -21,13 +21,13 @@ Fabric Apps is a preview workload and is not available in every region.
 | VS Code and GitHub Copilot Chat | Required | Required | Required |
 | Git and Node.js 22 | Required | Required | Required |
 | Rayfin CLI (`@microsoft/rayfin-cli`) | Required | Required if prompted by the lab | Required |
-| Docker Desktop | Required for local Rayfin | Not required by the analytics template | Required for local Rayfin |
+| Docker Desktop or Podman | Required for local Rayfin | Not required by the analytics template | Required for local Rayfin |
 | Capacity-backed Fabric workspace | Required for deployment | Required | Required for deployment |
 | Azure CLI | Recommended | Required | Recommended |
 | Python 3.11 or later | No | Required for model deployment | No |
 | Playwright CLI | No | Required | Recommended |
 
-Running the labs on a laptop is recommended because browser authentication, Docker networking, and local callbacks work directly. GitHub Codespaces is also supported; verify the same command-line tools in the Codespace and use the documented callback workaround when a browser cannot reach `localhost` in the container.
+Running the labs on a laptop is recommended because browser authentication, Docker/Podman networking, and local callbacks work directly. GitHub Codespaces is also supported; verify the same command-line tools in the Codespace and use the documented callback workaround when a browser cannot reach `localhost` in the container.
 
 ## 1. Prepare Microsoft Fabric
 
@@ -61,8 +61,9 @@ Install the following software on your laptop. In GitHub Codespaces, most tools 
 
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Git](https://git-scm.com/downloads)
-- [Node.js 22 LTS](https://nodejs.org/en/download)
+- [Node.js 22+](https://nodejs.org/en/download)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Linux containers enabled
+- [Podman](https://podman.io/getting-started/installation) with Linux containers enabled
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
 - [Python 3.11 or later](https://www.python.org/downloads/) for Lab 2
 
@@ -77,7 +78,7 @@ az version
 python --version
 ```
 
-Node should report version 22. Start Docker Desktop and wait until the engine reports that it is running.
+Start Docker Desktop or Podman and wait until the engine reports that it is running.
 
 ## 3. Configure GitHub Copilot
 
@@ -116,22 +117,11 @@ Before running Rayfin CLI commands on either a laptop or in Codespaces, authenti
 rayfin login -t <tenant-id>
 ```
 
-If a generated template specifically instructs you to run `rayfin auth`, first confirm that its installed CLI exposes that command with `rayfin help`, then run:
+Complete each browser prompt with the same tenant account. In **GitHub Codespaces**, use `rayfin login -t <tenant-id> --encryption-fallback-enabled`; if the browser callback cannot reach `localhost`, copy the complete callback URL from the browser and run `curl "<copied-url>"` in a second Codespaces terminal. Keep the tenant ID and other environment-specific values out of source control.
 
-```bash
-rayfin auth
-```
+## 5. Fork and/or Clone this workshop
 
-Complete each browser prompt with the same tenant account. In Codespaces, use `rayfin login -t <tenant-id> --encryption-fallback-enabled`; if the browser callback cannot reach `localhost`, copy the complete callback URL from the browser and run `curl "<copied-url>"` in a second Codespaces terminal. Keep the tenant ID and other environment-specific values out of source control.
-
-## 5. Fork and open this workshop
-
-Running the workshop from a laptop is recommended. Fork the repository first so you can commit and push your lab work without needing write access to the workshop repository.
-
-1. Sign in to GitHub and open the [rayfin-labs repository](https://github.com/ahmedbham/rayfin-labs).
-2. Select **Fork** in the top-right corner.
-3. Choose your GitHub account as the owner, keep the default repository name, and select **Create fork**.
-4. Clone your fork to your laptop and open the repository root in VS Code:
+Running the workshop from a laptop is recommended. To clone this repo:
 
 ```bash
 git clone https://github.com/<github-username>/rayfin-labs.git
@@ -139,7 +129,12 @@ cd rayfin-labs
 code .
 ```
 
-To use GitHub Codespaces instead, open your fork, select **Code** > **Codespaces** > **Create codespace on main**, and wait for the browser-based VS Code editor to open.
+If you want to use **GitHub Codespaces**, Fork the repository first so you have your own copy to work with.
+
+1. Sign in to GitHub and open the [rayfin-labs repository](https://github.com/ahmedbham/rayfin-labs).
+2. Select **Fork** in the top-right corner.
+3. Choose your GitHub account as the owner, keep the default repository name, and select **Create fork**.
+4. Open your fork, select **Code** > **Codespaces** > **Create codespace on main**, and wait for the browser-based VS Code editor to open.
 
 For every lab, begin in this repository root. Run `rayfin init` here when the command creates the project folder, or create the lab's project folder here when the lab explicitly requires an empty directory. Do not create a sibling projects directory or leave the cloned repository before scaffolding.
 
